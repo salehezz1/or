@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>بحوث عمليات</title>
+</head>
+<body dir="rtl">
+     <section class="header">
+        <div class="menu-icon" onclick="this.classList.toggle('active')">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">نسبة المنتجات الجيده والتالفه</a></li>
+                    <li><a href="semplex.html">التوزيعات الاحتماليه</a></li>
+                    <li><a href="transportation.html">نماذج النقل</a></li>
+                    <li><a href="queues.html">صفوف الانتظار</a></li>
+                </ul>
+            </nav>
+
+        </section>
+    <section class="container">
+       
+        <section class="hero">
+            <h1>نسبة الاحتملات للمنتجات</h1>
+            <form action="#">
+                <label for="name_prodact">الاسم المنتج:</label>
+                <input type="text" id="name_prodact" name="name_prodact"><br><br>
+                <label for="number_good">عدد الوحدات الجيدة (د) </label>
+                <input type="number" id="number_good" name="number_good" min="0">
+                <label for="number_broken">عدد الوحدات التالفة (ت) </label>
+                <input type="number" id="number_broken" name="number_broken" min="0">
+                
+                <button type ="button" name="send">ارسال البيانات</button>
+            </form>
+            <p id="output"></p><br><br>
+
+            <section class="show-data">
+                    <h2>اختر المفتاح لعرض البيانات</h2>
+                    <!-- قائمة اختيار -->
+                    <select id="storageKeys">
+                        <option value="">-- اختر مفتاح --</option>
+                    </select>
+                    <section>
+                       <button onclick="showValue()">عرض القيمة</button> 
+                        <p id="result"></p>
+                    </section>
+                    <section>
+                        <button onclick="showPercentGoodProdactToAll()">نسبة الوحدات الجيده للمنتج المختار نسبتا لكل المنتجات</button>
+                        <button onclick="showPercentBrokenProdactToAll()">نسبة الوحدات التالفه للمنتج المختار نسبتا لكل المنتجات</button>
+                    </section>
+                    <section>
+                         <button onclick="showPercentGoodProdactToAllGood()">نسبة الوحدات الجيده للمنتج المختار نستبا للوحدات الجيده لكل المنتجات</button>
+                        <button onclick="showPercentGoodProdactToAllBroken()">نسبة الوحدات التالفه للمنتج المختار نستبا للوحدات التالفه لكل المنتجات</button>
+                    </section>
+                    <section>
+                        <button onclick="showPercentGoodProdact()">نسبة الوحدات الجيده للمنتج المختار</button>
+                        <button onclick="showPercentBrokenProdact()">نسبة الوحدات التالفه للمنتج المختار</button>
+                    
+                    </section>
+                    <button onclick="showTabel()">عرض الجدول</button> 
+                    <table>
+                        <thead id="tableHead" style="display: none;">
+                            <tr>
+                                <th>اسم المنتج</th>
+                                <th>الوحدات الجيدة</th>
+                                <th>الوحدات التالفة</th>
+                                <th>إجمالي الوحدات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                        <tfoot id="tablefoot">
+                            
+                        </tfoot>
+                    </table>
+                     <section>
+                        <button onclick="showPercentageGood()">نسبة الوحدات الجيده لكل المنتجات</button>
+                        <button onclick="showPercentageBroken()">نسبة الوحدات التالفه لكل المنتجات</button>
+                   </section>
+                   <section>
+                         <button onclick="deleteSelected()"> حذف المنتج المختار </button>
+                         <button onclick="deleteAll()">حذف جميع البيانات</button>
+                   </section>
+                    
+            </section>
+        </section>
+        <script src="js/javascript.js"></script>
+    </section>
+</body>
+</html>

@@ -1,0 +1,549 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #eef4ff 0%, #e8f7ee 45%, #f8fafc 100%);
+    color: #0f172a;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: 110px auto 40px;
+    padding: 0 10px;
+}
+
+/* Header styles */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.header nav {
+    padding: 12px 20px;
+}
+
+.header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header nav li {
+    display: flex;
+}
+
+.header nav a {
+    color: #e2e8f0;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+.header nav a:hover,
+.header nav a.active {
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: white;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+}
+
+.menu-icon {
+    display: none;
+}
+
+.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
+    border-radius: 28px;
+    padding: 36px 28px 28px;
+    box-shadow: 0 24px 45px rgba(37, 99, 235, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 26px;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    letter-spacing: 0.5px;
+}
+
+.hero form {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hero label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.hero input,
+.hero select,
+.products-input-group input,
+.constraints-input-group input,
+.product-item input,
+.simplex-form textarea,
+.constraints-limits-input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.hero input:focus,
+.hero select:focus,
+.products-input-group input:focus,
+.constraints-input-group input:focus,
+.product-item input:focus,
+.simplex-form textarea:focus,
+.constraints-limits-input-group input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+}
+
+/* Ensure constraint cells inputs match other input styles */
+.constraint-cell input,
+.constraint-value,
+.product-name,
+.product-coef,
+.constraint-limit {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 0;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.constraint-cell input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+}
+
+.limit-synced {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+.hero button,
+.show-data button,
+.simplex-form button,
+.products-input-group button,
+.constraints-input-group button,
+.constraints-limits-input-group button {
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    box-shadow: 0 12px 22px rgba(34, 197, 94, 0.22);
+}
+
+.hero button {
+    padding: 12px 26px;
+    font-size: 16px;
+}
+
+.hero button:hover,
+.show-data button:hover,
+.simplex-form button:hover,
+.products-input-group button:hover,
+.constraints-input-group button:hover,
+.constraints-limits-input-group button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(22, 163, 74, 0.28);
+}
+
+.show-data {
+    display: flex;
+    flex-direction: column;
+    margin-top: 28px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 64, 175, 0.88));
+    padding: 26px;
+    border-radius: 22px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
+    gap: 18px;
+}
+
+.show-data h2 {
+    color: #f8fafc;
+    margin-bottom: 4px;
+}
+
+.show-data section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.show-data button {
+    padding: 11px 16px;
+    font-size: 14px;
+}
+
+#result,
+#output {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 14px 16px;
+    min-height: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 24px rgba(15, 23, 42, 0.08);
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+tr:nth-child(even) td {
+    background: rgba(248, 250, 252, 0.8);
+}
+
+/* Simplex page styles */
+.simplex-form {
+    max-width: 920px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 26px;
+    box-shadow: 0 28px 55px rgba(15, 23, 42, 0.12);
+}
+
+.simplex-form h1 {
+    margin-bottom: 24px;
+    color: #0f172a;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    text-align: center;
+}
+
+.simplex-form form {
+    display: grid;
+    gap: 18px;
+}
+
+.simplex-form label {
+    font-size: 16px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.simplex-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.products-section,
+.productds-section {
+    margin-bottom: 24px;
+    padding: 22px 20px;
+    background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+    border-radius: 18px;
+    border: 1px solid #dbeafe;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.products-section h2,
+.productds-section h2 {
+    margin-bottom: 18px;
+    color: #1d4ed8;
+    font-size: 1.5rem;
+}
+
+.products-input-group,
+.constraints-input-group,
+.constraints-limits-input-group {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 12px;
+    margin-bottom: 18px;
+    align-items: flex-end;
+}
+
+.products-input-group label,
+.constraints-input-group label,
+.constraints-limits-input-group label {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.products-input-group button,
+.constraints-input-group button,
+.constraints-limits-input-group button {
+    padding: 12px 18px;
+    font-size: 15px;
+}
+
+.products-container,
+.constraints-container,
+.limits-container {
+    display: grid;
+    gap: 14px;
+}
+
+.product-item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.05);
+}
+
+.product-item label {
+    display: block;
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.product-item > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.output-area {
+    padding: 24px 18px 18px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 18px 35px rgba(15, 23, 42, 0.18);
+}
+
+.output-area h2 {
+    color: #f8fafc;
+    margin-bottom: 14px;
+}
+
+.output-area pre {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    color: #e2e8f0;
+    padding: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        width: min(92%, 100%);
+        margin-top: 90px;
+    }
+
+    .menu-icon {
+        width: 42px;
+        height: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        margin: 12px auto 0;
+    }
+
+    .menu-icon span {
+        display: block;
+        height: 4px;
+        background: linear-gradient(135deg, #7dd3fc, #bfdbfe);
+        border-radius: 999px;
+        transition: all 0.3s ease;
+    }
+
+    nav {
+        display: none;
+        padding: 10px 16px 16px;
+    }
+
+    .header nav ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .header nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu-icon.active + nav {
+        display: block;
+    }
+
+    .menu-icon.active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .menu-icon.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-icon.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    .products-input-group,
+    .constraints-input-group,
+    .constraints-limits-input-group,
+    .product-item {
+        grid-template-columns: 1fr;
+    }
+    
+
+    .hero,
+    .simplex-form {
+        padding: 20px 16px;
+    }
+}
+
+/* Additional layout & UI tweaks for semplex page */
+.simplex-form .intro {
+    text-align: center;
+    color: #475569;
+    margin: 6px 0 18px;
+    font-size: 0.98rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+    align-items: start;
+}
+
+
+.form-grid {
+    grid-template-columns: 1fr;
+}
+
+.form-right {
+    position: static;
+    order: 3;
+}
+
+.actions-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-top: 8px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: p  ointer;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(249, 115, 22, 0.12);
+}
+.constraint-row{
+    display: flex;
+}
+
+
+.products-container,
+.constraints-container,
+.limits-container {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.products-container .product-item,
+.constraints-container .product-item,
+.limits-container .product-item {
+    background: linear-gradient(180deg,#fff,#fbfdff);
+}
+
+@media (max-width: 980px) {
+ 
+    .constraint-row{
+        display: block;
+    }
+}
+
+
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-right {
+        position: static;
+        order: 3;
+    }
