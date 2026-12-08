@@ -119,52 +119,9 @@ function generateConstraintsBtn() { // دالة لإنشاء صفوف قيود �
     }
 }
 
-/*
-function syncLimitToConstraintRow(index) { // دالة لمزامنة قيمة الحد العام مع الصف المحلي للقيود
-    const global = document.getElementById(`limit${index}`); // نبحث عن حقل الحد العام حسب رقم القيد
-    if (!global) return; // إذا لم يوجد الحقل، نخرج من الدالة
-    const val = (global.value || '').trim(); // نقرأ القيمة الحالية للحد العام ونزيل الفراغات
 
-    const rows = document.querySelectorAll('#constraintsContainer .constraint-row:not(.constraint-header)'); // نحصل على كل صف قيد
-    const row = rows[index]; // نختار الصف الذي يطابق رقم القيد
-    if (!row) return; // إذا لم يوجد هذا الصف، نخرج
 
-    const localLimit = row.querySelector('.constraint-limit'); // نبحث عن حقل الحد في الصف المحلي
 
-    // If the local limit exists and is equal to the global one, remove the local input (to avoid duplication)
-    if (localLimit && String((localLimit.value || '').trim()) === val && val !== '') { // إذا كان هناك حد محلي وقيمته مساوي لقيمة الحد العام وملئه
-        localLimit.remove(); // نزيل الحقل المحلي لتجنب التكرار
-        // add a small notice to indicate it's taken from global limits
-        let note = row.querySelector('.limit-synced'); // نبحث عن ملاحظة التزامن إن وجدت
-        if (!note) { // إذا لم توجد ملاحظة
-            note = document.createElement('div'); // ننشئ عنصرًا صغيرًا للملاحظة
-            note.className = 'limit-synced'; // نضيف class للخط الملاحظ
-            note.textContent = 'مأخوذ من الحدود العامة'; // نكتب نصًا يوضح أن القيمة مأخوذة من الحد العام
-            row.querySelector('.constraint-cell:last-child').appendChild(note); // نضيف الملاحظة في آخر خلية للحد
-        }
-    } else if (!localLimit && val === '') { // إذا لم يوجد حد محلي والحد العام خالي
-        // if global was cleared and local limit missing, re-create an empty local limit input
-        const container = row.querySelector('.constraint-cell:last-child'); // نختار آخر خلية في الصف وهي خلية الحد
-        if (container) { // إذا كانت الخلية موجودة
-            const input = document.createElement('input'); // ننشئ حقل إدخال جديد
-            input.type = 'number'; // نحدد نوعه كرقم
-            input.className = 'constraint-limit'; // نضيف class لتنسيق الحقل
-            input.setAttribute('data-limit-index', index); // نضع بيانات رقم القيد في الخاصية
-            input.placeholder = `قيمة الحد ${index + 1}`; // نضع تلميحًا يوضح اسم الحد
-            input.step = 'any'; // نسمح بالكسور العشرية
-            // remove any existing note
-            const note = container.querySelector('.limit-synced'); // نبحث عن أي ملاحظة للحد المتزامن
-            if (note) note.remove(); // إذا وجدت، نزيلها
-            container.appendChild(input); // نضيف الحقل الجديد داخل الخلية
-        }
-    } else if (!localLimit && val !== '') { // إذا لم يوجد حد محلي وللقيمة في الحد العام قيمة غير فارغة
-        // if global has value but local missing and differs (should not happen), leave it to fallback in readConstraintRows
-        // remove any synced note if present
-        const note = row.querySelector('.limit-synced'); // نبحث عن ملاحظة التزامن إن وجدت
-        if (note) note.remove(); // إذا وجدت، نحذفها
-    }
-}
-*/
 function simplex(c, A, b) { // دالة تنفيذ خوارزمية الـ Simplex لحل المسألة الخطية
     let m = A.length; // عدد القيود = عدد الصفوف في المصفوفة
     let n = c.length; // عدد المتغيرات = عدد معاملات الدالة الهدف
