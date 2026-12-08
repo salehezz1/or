@@ -119,7 +119,7 @@ function generateConstraintsBtn() { // دالة لإنشاء صفوف قيود �
     }
 }
 
-
+/*
 function syncLimitToConstraintRow(index) { // دالة لمزامنة قيمة الحد العام مع الصف المحلي للقيود
     const global = document.getElementById(`limit${index}`); // نبحث عن حقل الحد العام حسب رقم القيد
     if (!global) return; // إذا لم يوجد الحقل، نخرج من الدالة
@@ -164,7 +164,7 @@ function syncLimitToConstraintRow(index) { // دالة لمزامنة قيمة �
         if (note) note.remove(); // إذا وجدت، نحذفها
     }
 }
-
+*/
 function simplex(c, A, b) { // دالة تنفيذ خوارزمية الـ Simplex لحل المسألة الخطية
     let m = A.length; // عدد القيود = عدد الصفوف في المصفوفة
     let n = c.length; // عدد المتغيرات = عدد معاملات الدالة الهدف
