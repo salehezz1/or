@@ -76,7 +76,22 @@ function buildSimplexModel() { // دالة لبناء نموذج الـ Simplex 
         }
         return row.coefficients; // نرجع معاملات القيد كما هي
     });
-    const rhs = constraints.map(row => Number(row.limit || 0)); // نُنشئ مصفوفة الطرف الأيمن للقيود
+    const rhs = constraints.map((row, index) => {
+
+    const limit = Number(row.limit);
+
+    if (!Number.isFinite(limit)) {
+        throw new Error(`الحد الأيمن للقيد رقم ${index + 1} غير صالح.`);
+    }
+
+    if (limit < 0) {
+        throw new Error(
+            `الحد الأيمن للقيد رقم ${index + 1} لا يمكن أن يكون سالبًا.`
+        );
+    }
+
+    return limit;
+}); // نُنشئ مصفوفة الطرف الأيمن للقيود
 
     return { objective, matrix, rhs }; // نرجع الكائن الذي يحتوي على تسمية النموذج الكامل
 }
@@ -131,7 +146,7 @@ function simplex(c, A, b) { // دالة تنفيذ خوارزمية الـ Simpl
         tableau.push([...A[i], ...Array(m).fill(0), b[i]]); // نضيف صف القيد مع المتغيرات الأساسية والحد الأيمن
         tableau[i][n + i] = 1; // نضع 1 في عمود المتغير الأساسي لكل قيد
     }
-    tableau.push([...c.map(x => -x), ...Array(m).fill(0), 0]); // نضيف آخر صف يمثل دالة الهدف بصيغة minimization
+    tableau.push([...c.map(x => -x), ...Array(m).fill(0), 0]); // نضيف آخر صف يمثل دالة الهدف بصيغة Maximization
 
     function pivot(row, col) { // دالة التدوير أو pivot في جدول الـ Simplex
         const pivotVal = tableau[row][col]; // نأخذ قيمة العنصر المحوري
