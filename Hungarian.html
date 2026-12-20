@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="حل مسائل التخصيص باستخدام الطريقة الهنغارية، مع إدخال مصفوفة التكاليف وعرض أفضل تخصيص خطوة بخطوة.">
+
+    <title>حل مسائل التخصيص | الطريقة الهنغارية</title>
+
+    <link rel="stylesheet" href="css/Hungarian.css">
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- القائمة الرئيسية -->
+    <!-- ========================= -->
+
+    <header class="header">
+
+        <div class="menu-icon"
+             onclick="this.classList.toggle('active')">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        نسبة المنتجات الجيدة والتالفة
+                    </a>
+                </li>
+
+                <li>
+                    <a href="semplex.html">
+                       التوزيعات الاحتماليه للتعظيم
+                    </a>
+                </li>
+
+                <li>
+                    <a href="semplexMini.html">
+                        البرمجة الخطية للتصغير
+                    </a>
+                </li>
+
+                <li>
+                    <a href="Hungarian.html" class="active" aria-current="page">
+                        نموذج التخصيص (Hungarian)
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- المحتوى الرئيسي -->
+    <!-- ========================= -->
+
+    <main class="page-shell">
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <span class="eyebrow">بحوث العمليات · التحسين التوافقي</span>
+                <h1 id="page-title">حل مسائل التخصيص</h1>
+                <p>وزّع الأعمال على الأشخاص أو الموارد بأفضل صورة باستخدام الطريقة الهنغارية، مع دعم مسائل التصغير والتعظيم والمصفوفات غير المربعة.</p>
+            </div>
+            <div class="hero-mark" aria-hidden="true"><span>H</span><i>↗</i></div>
+        </section>
+
+        <section class="solver-card" aria-labelledby="solver-title">
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">ابدأ من هنا</span>
+                    <h2 id="solver-title">أدخل بيانات مسألة التخصيص</h2>
+                    <p>كل صف يمثل شخصًا أو موردًا، وكل عمود يمثل مهمة. أدخل تكلفة أو ربح كل اختيار.</p>
+                </div>
+                <button type="button" class="button button-quiet" id="load-example">تحميل مثال</button>
+            </div>
+
+            <div class="settings-row">
+                <label class="field-control" for="row-count">
+                    <span>عدد الأشخاص / الموارد</span>
+                    <input id="row-count" type="number" min="1" max="12" value="3" inputmode="numeric">
+                </label>
+                <label class="field-control" for="column-count">
+                    <span>عدد المهام</span>
+                    <input id="column-count" type="number" min="1" max="12" value="3" inputmode="numeric">
+                </label>
+                <label class="field-control" for="objective">
+                    <span>نوع المسألة</span>
+                    <select id="objective">
+                        <option value="min">تصغير التكلفة</option>
+                        <option value="max">تعظيم الربح</option>
+                    </select>
+                </label>
+                <button type="button" class="button button-outline" id="build-matrix">تحديث المصفوفة</button>
+            </div>
+
+            <div class="matrix-heading">
+                <div>
+                    <h3>مصفوفة التكاليف / الأرباح</h3>
+                    <p>يمكن ترك أسماء الصفوف والأعمدة الافتراضية أو تعديلها.</p>
+                </div>
+                <span class="matrix-hint">حتى 12 × 12 · اسحب أفقيًا لعرض الأعمدة</span>
+            </div>
+            <div class="table-wrap" role="region" aria-label="مصفوفة بيانات التخصيص" tabindex="0">
+                <table id="assignment-matrix">
+                    <caption class="visually-hidden">أدخل قيم التكاليف أو الأرباح لكل شخص ومهمة</caption>
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="form-footer">
+                <p class="input-note"><span aria-hidden="true">ⓘ</span> استخدم أرقامًا صحيحة أو عشرية، وتأكد من تعبئة جميع الخانات.</p>
+                <button type="button" class="button button-primary" id="solve-assignment">احسب أفضل تخصيص <span aria-hidden="true">←</span></button>
+            </div>
+            <p id="form-message" class="form-message" role="alert" hidden></p>
+        </section>
+
+        <section class="results-card" id="results" aria-labelledby="results-title" hidden>
+            <div class="results-heading">
+                <div>
+                    <span class="step-label">الحل الأمثل</span>
+                    <h2 id="results-title">نتيجة التخصيص</h2>
+                </div>
+                <div class="total-box"><span id="total-label">إجمالي التكلفة</span><strong id="total-value">—</strong></div>
+            </div>
+            <div class="table-wrap result-table-wrap">
+                <table class="result-table">
+                    <thead><tr><th scope="col">الشخص / المورد</th><th scope="col">المهمة</th><th scope="col">القيمة</th></tr></thead>
+                    <tbody id="result-assignments"></tbody>
+                </table>
+            </div>
+            <p id="dummy-note" class="input-note" hidden></p>
+        </section>
+
+        <section class="how-it-works" aria-labelledby="how-title">
+            <div class="how-intro">
+                <span class="step-label">دليل سريع</span>
+                <h2 id="how-title">ما هي مسألة التخصيص؟</h2>
+                <p>هي اختيار مهمة واحدة لكل شخص أو مورد بحيث يتحقق أفضل إجمالي ممكن، مع عدم إسناد المهمة نفسها لأكثر من شخص.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card"><span class="info-number">01</span><h3>أدخل المصفوفة</h3><p>اكتب تكلفة أو ربح إسناد كل مهمة إلى كل شخص.</p></article>
+                <article class="info-card"><span class="info-number">02</span><h3>اختر الهدف</h3><p>حدد التصغير للتكلفة أو التعظيم للربح.</p></article>
+                <article class="info-card"><span class="info-number">03</span><h3>احسب وراجع</h3><p>يعرض الحل أفضل التخصيصات ومجموع قيمها. تُضاف عناصر وهمية تلقائيًا عند اختلاف العددين.</p></article>
+            </div>
+            <div class="method-note"><strong>ملاحظة:</strong> تستخدم الطريقة الهنغارية مصفوفة مربعة؛ لذلك تُوازن الصفحة المسائل غير المربعة بإضافة صفوف أو أعمدة وهمية، ثم تعرض التخصيصات الحقيقية فقط.</div>
+        </section>
+        <footer class="page-footer">أداة تعليمية لحل نموذج التخصيص بالطريقة الهنغارية</footer>
+    </main>
+
+    <script src="js/hungarian.js"></script>
+
+</body>
+</html>
