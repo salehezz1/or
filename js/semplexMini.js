@@ -259,8 +259,3 @@ function solveSimplexFromForm() {
         showOutput(`تعذر حساب الحل: ${error.message}`);
     }
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    generateProductsBtn();
-    generateConstraintsBtn();
-});
