@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>البرمجة الخطية للتصغير | Simplex</title>
+
+    <!-- ملف CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- القائمة الرئيسية -->
+    <!-- ========================= -->
+
+    <header class="header">
+
+        <div class="menu-icon"
+             onclick="this.classList.toggle('active')">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        نسبة المنتجات الجيدة والتالفة
+                    </a>
+                </li>
+
+                <li>
+                    <a href="semplex.html">
+                        البرمجة الخطية للتعظيم
+                    </a>
+                </li>
+
+                <li>
+                    <a href="semplexMini.html" class="active">
+                        البرمجة الخطية للتصغير
+                    </a>
+                </li>
+
+                <li>
+                    <a href="queues.html">
+                        صفوف الانتظار
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- المحتوى الرئيسي -->
+    <!-- ========================= -->
+
+    <main class="container">
+
+        <!-- رابط شرح البرمجة الخطية -->
+
+        <section class="documentation">
+
+                <a href="Doc/Download_File_to_Lrean_Mini_Linear_ProgrammingPDF.pdf"
+               target="_blank"
+               class="download-link">
+
+                <h2>تحميل شرح البرمجة الخطية PDF</h2>
+
+            </a>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- نموذج Simplex -->
+        <!-- ========================= -->
+
+        <section class="simplex-form"
+                 aria-label="نموذج حل البرمجة الخطية">
+
+            <h1>حل مسائل البرمجة الخطية للتصغير بطريقة Simplex</h1>
+
+            <p class="intro">
+                أدخل معاملات التكلفة والقيود، وسيحوّل البرنامج المسألة إلى المسألة الثنائية
+                ليحسب أقل قيمة ممكنة لدالة الهدف.
+            </p>
+
+            <section class="products-section" aria-label="صيغة مسألة التصغير">
+                <h2>صيغة المسألة المدعومة</h2>
+                <p dir="ltr">Minimize Z = c₁x₁ + c₂x₂ + … + cₙxₙ</p>
+                <p>بحيث تكون القيود من النوع ≥، وجميع المتغيرات غير سالبة (xᵢ ≥ 0)، ومعاملات التكلفة غير سالبة (cᵢ ≥ 0).</p>
+                <p>أدخل معامل تكلفة كل متغير، ومعاملاته في القيود، والحد الأدنى المطلوب لكل قيد.</p>
+            </section>
+
+
+            <!-- تقسيم الصفحة -->
+
+            <div class="form-grid">
+
+
+                <!-- ========================= -->
+                <!-- قسم إدخال البيانات -->
+                <!-- ========================= -->
+
+                <div class="form-left">
+
+
+                    <!-- إدخال معاملات دالة الهدف -->
+
+                    <section class="products-section">
+
+                        <h2>أولًا: دالة الهدف (التكلفة)</h2>
+
+                        <p>
+                            أدخل عدد المتغيرات ثم اسم كل متغير ومعامل تكلفته في دالة الهدف.
+                        </p>
+
+
+                        <div class="products-input-group">
+
+                            <label for="productsCount">
+                                عدد المتغيرات
+                            </label>
+
+                            <input
+                                type="number"
+                                id="productsCount"
+                                min="1"
+                                max="10"
+                                value="2"
+                                placeholder="مثال: 2"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                onclick="generateProductsBtn()">
+
+                                إنشاء حقول المتغيرات
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- يتم إنشاء حقول المتغيرات هنا بواسطة JavaScript -->
+
+                        <div
+                            id="productsContainer"
+                            class="products-container"
+                            aria-live="polite">
+                        </div>
+
+
+                    </section>
+
+
+                    <!-- ========================= -->
+                    <!-- إدخال القيود -->
+                    <!-- ========================= -->
+
+                    <section class="products-section">
+
+                        <h2>
+                            ثانيًا: القيود (Constraints)
+                        </h2>
+
+                        <p>
+                            أدخل عدد القيود التي يجب تحقيق حدودها الدنيا.
+                        </p>
+
+                        <p class="intro">
+                            تنبيه: جميع القيود هنا من النوع أكبر من أو يساوي (≥)،
+                            مثل متطلبات الإنتاج أو الاحتياج الأدنى.
+                        </p>
+
+
+                        <div class="constraints-input-group">
+
+                            <label for="constraintsCount">
+                                عدد القيود
+                            </label>
+
+                            <input
+                                type="number"
+                                id="constraintsCount"
+                                min="1"
+                                max="10"
+                                value="2"
+                                placeholder="مثال: 2"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                onclick="generateConstraintsBtn()">
+
+                                إنشاء حقول القيود
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- يتم إنشاء القيود هنا بواسطة JavaScript -->
+
+                        <div
+                            id="constraintsContainer"
+                            class="constraints-container"
+                            aria-live="polite">
+                        </div>
+
+
+                    </section>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- قسم عرض النتائج -->
+                <!-- ========================= -->
+
+                <aside class="form-right">
+
+                    <section class="output-area">
+
+                        <h2>
+                            ثالثًا: نتائج الحل
+                        </h2>
+
+                        <p>
+                            ستظهر قيم المتغيرات التي تحقق القيود بأقل تكلفة،
+                            مع توضيح قيمة دالة الهدف.
+                        </p>
+
+
+                        <!-- عرض نتائج Simplex -->
+
+                        <pre
+                            id="simplexOutput"
+                            aria-live="polite">أنشئ حقول المتغيرات والقيود، أدخل البيانات، ثم احسب أقل تكلفة.</pre>
+
+
+                        <!-- زر تشغيل الخوارزمية -->
+
+                        <div class="actions-row">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                onclick="solveSimplexFromForm()">
+
+                                حساب الحل النهائي
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- JavaScript -->
+    <!-- ========================= -->
+
+    <script src="js/semplexMini.js"></script>
+
+</body>
+</html>
