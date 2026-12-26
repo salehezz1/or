@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | التوزيع الطبيعي</title>
+    <link rel="stylesheet" href="css/normal.css">
+    <script src="javascript/normal.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="index.html"><span class="brand-icon">Σ</span> StatLab</a>
+            <p class="nav-label">القائمة الرئيسية</p>
+            <nav aria-label="التوزيعات">
+                <a href="index.html">⌂ &nbsp; لوحة التحكم</a>
+                <a href="binomial.html">▥ &nbsp; التوزيع ذو الحدين</a>
+                <a href="poisson.html">∴ &nbsp; توزيع بواسون</a>
+                <a href="normal.html" class="active" aria-current="page">∩ &nbsp; التوزيع الطبيعي</a>
+                <a href="student-t.html">t &nbsp; توزيع (ت)</a>
+                <a href="chi-square.html">χ² &nbsp; توزيع (كا²)</a>
+                <a href="f-distribution.html">F &nbsp; توزيع (ف)</a>
+            </nav>
+            <div class="sidebar-note">أداة حساب الاحتمالات<br><strong>Normal Distribution</strong></div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <span>لوحة التحكم / التوزيع الطبيعي</span>
+                <a href="index.html" class="back">← العودة للرئيسية</a>
+            </header>
+            <div class="page-title">
+                <span class="badge">توزيع احتمالي مستمر</span>
+                <h1>حاسبة التوزيع الطبيعي</h1>
+                <p>احسب المساحات تحت المنحنى الطبيعي والاحتمالات التراكمية باستخدام المتوسط والانحراف المعياري.</p>
+            </div>
+            <div class="layout">
+                <section class="panel input-panel" aria-labelledby="inputs-title">
+                    <h2 id="inputs-title">⚙ معطيات المسألة</h2>
+                    <form id="normal-form" novalidate>
+                        <label for="mu">المتوسط الحسابي <span>μ</span></label>
+                        <input type="number" id="mu" step="any" value="100" required>
+                        <small>مركز التوزيع الطبيعي</small>
+                        <label for="sigma">الانحراف المعياري <span>σ</span></label>
+                        <input type="number" id="sigma" min="0.000001" step="any" value="15" required>
+                        <small>يجب أن يكون أكبر من الصفر</small>
+                        <label for="x">القيمة المطلوب حساب احتمالها <span>x</span></label>
+                        <input type="number" id="x" step="any" value="115" required>
+                        <small>لحساب P(X ≤ x) و P(X ≥ x)</small>
+                        <p class="range-label">حساب الاحتمال بين قيمتين (اختياري)</p>
+                        <label for="a">الحد الأدنى <span>a</span></label>
+                        <input type="number" id="a" step="any" value="85">
+                        <label for="b">الحد الأعلى <span>b</span></label>
+                        <input type="number" id="b" step="any" value="115">
+                        <small>يشترط أن يكون a ≤ b، ويمكن ترك الحقلين فارغين.</small>
+                        <p id="error" class="error" role="alert" aria-live="polite"></p>
+                        <button type="submit" class="calculate">احسب الاحتمالات ←</button>
+                        <button type="reset" class="reset">إعادة تعيين</button>
+                    </form>
+                </section>
+                <section class="results" aria-labelledby="results-title">
+                    <div class="panel">
+                        <h2 id="results-title">نتائج الحساب</h2>
+                        <div class="result-grid" aria-live="polite">
+                            <div class="result highlight"><span>P(X ≤ x)</span><strong id="cdf">...</strong><small>الاحتمال إلى يسار x</small></div>
+                            <div class="result"><span>P(X ≥ x)</span><strong id="right">...</strong><small>الاحتمال إلى يمين x</small></div>
+                            <div class="result"><span>P(a ≤ X ≤ b)</span><strong id="between">...</strong><small>الاحتمال بين الحدين</small></div>
+                            <div class="result"><span>Z-score</span><strong id="zscore">...</strong><small>(x − μ) / σ</small></div>
+                            <div class="result"><span>التباين σ²</span><strong id="variance">...</strong><small>مربع الانحراف المعياري</small></div>
+                            <div class="result"><span>الكثافة f(x)</span><strong id="density">...</strong><small>قيمة دالة الكثافة عند x</small></div>
+                        </div>
+                    </div>
+                    <div class="panel chart-panel">
+                        <div class="chart-head"><h2>منحنى التوزيع الطبيعي</h2><span>Normal Curve</span></div>
+                        <div id="chart" class="chart" role="img" aria-label="منحنى التوزيع الطبيعي والمساحة إلى يسار x"></div>
+                        <p class="chart-legend">المنطقة <strong>البنفسجية</strong> تمثل P(X ≤ x)، والخط المتقطع يمثل القيمة x.</p>
+                        <p class="chart-note" id="chart-note"></p>
+                    </div>
+                </section>
+            </div>
+            <section class="panel formula">
+                <h2>القوانين المستخدمة</h2>
+                <div class="equation" dir="ltr">Z = (x − μ) / σ<br><br>f(x) = [1 / (σ√(2π))] e<sup>−(x−μ)² / (2σ²)</sup></div>
+                <p>في التوزيع الطبيعي المستمر، احتمال القيمة المفردة P(X = x) يساوي صفرًا. الاحتمالات تُحسب كمساحات تحت المنحنى، مثل P(X ≤ x) أو P(a ≤ X ≤ b).</p>
+            </section>
+            <footer>StatLab | حاسبة التوزيع الطبيعي</footer>
+        </main>
+    </div>
+</body>
+</html>

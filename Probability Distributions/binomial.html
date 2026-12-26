@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | التوزيع ذو الحدين</title>
+    <link rel="stylesheet" href="css/binomial.css">
+    <script src="javascript/binomial.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="index.html"><span class="brand-icon">Σ</span> StatLab</a>
+            <p class="nav-label">القائمة الرئيسية</p>
+            <nav aria-label="التوزيعات">
+                <a href="index.html">⌂ &nbsp; لوحة التحكم</a>
+                <a href="binomial.html" class="active" aria-current="page">▥ &nbsp; التوزيع ذو الحدين</a>
+                <a href="poisson.html">∴ &nbsp; توزيع بواسون</a>
+                <a href="normal.html">∩ &nbsp; التوزيع الطبيعي</a>
+                <a href="student-t.html">t &nbsp; توزيع (ت)</a>
+                <a href="chi-square.html">χ² &nbsp; توزيع (كا²)</a>
+                <a href="f-distribution.html">F &nbsp; توزيع (ف)</a>
+            </nav>
+            <div class="sidebar-note">أداة حساب الاحتمالات<br><strong>Binomial Distribution</strong></div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <span>لوحة التحكم / التوزيع ذو الحدين</span>
+                <a href="index.html" class="back">← العودة للرئيسية</a>
+            </header>
+            <div class="page-title">
+                <span class="badge">توزيع احتمالي متقطع</span>
+                <h1>حاسبة التوزيع ذو الحدين</h1>
+                <p>أدخل قيم المسألة لحساب الاحتمالات وعرض خصائص التوزيع والرسم البياني.</p>
+            </div>
+            <div class="layout">
+                <section class="panel input-panel" aria-labelledby="inputs-title">
+                    <h2 id="inputs-title">⚙ معطيات المسألة</h2>
+                    <form id="binomial-form" novalidate>
+                        <label for="n">عدد المحاولات <span>n</span></label>
+                        <input type="number" id="n" name="n" min="0" max="1000" step="1" value="10" required>
+                        <small>عدد صحيح من 0 إلى 1000</small>
+                        <label for="p">احتمال النجاح <span>p</span></label>
+                        <input type="number" id="p" name="p" min="0" max="1" step="any" value="0.5" required>
+                        <small>قيمة من 0 إلى 1</small>
+                        <label for="x">عدد مرات النجاح المطلوبة <span>x</span></label>
+                        <input type="number" id="x" name="x" min="0" max="1000" step="1" value="5" required>
+                        <small>عدد صحيح من 0 إلى n</small>
+                        <p id="error" class="error" role="alert" aria-live="polite"></p>
+                        <button class="calculate" type="submit">احسب الاحتمالات ←</button>
+                        <button class="reset" type="reset">إعادة تعيين</button>
+                    </form>
+                </section>
+                <section class="results" aria-labelledby="results-title">
+                    <div class="panel">
+                        <h2 id="results-title">نتائج الحساب</h2>
+                        <div class="result-grid" aria-live="polite">
+                            <div class="result highlight"><span>P(X = x)</span><strong id="exact">0.24609375</strong><small>احتمال النجاح بالضبط x مرة</small></div>
+                            <div class="result"><span>P(X ≤ x)</span><strong id="cdf">0.623046875</strong><small>الاحتمال التراكمي حتى x</small></div>
+                            <div class="result"><span>P(X ≥ x)</span><strong id="atleast">0.623046875</strong><small>احتمال النجاح x مرة على الأقل</small></div>
+                            <div class="result"><span>المتوسط μ</span><strong id="mean">5</strong><small>n × p</small></div>
+                            <div class="result"><span>التباين σ²</span><strong id="variance">2.5</strong><small>n × p × (1 − p)</small></div>
+                            <div class="result"><span>الانحراف المعياري σ</span><strong id="sd">1.581139</strong><small>الجذر التربيعي للتباين</small></div>
+                        </div>
+                    </div>
+                    <div class="panel chart-panel">
+                        <div class="chart-head"><h2>التوزيع الاحتمالي</h2><span>الأعمدة: P(X = k)</span></div>
+                        <div id="chart" class="chart" role="img" aria-label="الرسم البياني للتوزيع ذو الحدين"></div>
+                        <p class="chart-note" id="chart-note">العمود المميز يمثل قيمة x المختارة.</p>
+                    </div>
+                </section>
+            </div>
+            <section class="panel formula">
+                <h2>القانون المستخدم</h2>
+                <div class="equation" dir="ltr">P(X = x) = C(n, x) × p<sup>x</sup> × (1 − p)<sup>n − x</sup></div>
+                <p>حيث <b>n</b> عدد المحاولات، و<b>p</b> احتمال النجاح في كل محاولة، و<b>x</b> عدد مرات النجاح المطلوبة. يفترض النموذج استقلال المحاولات وثبات احتمال النجاح.</p>
+            </section>
+            <footer>StatLab | حاسبة التوزيع ذو الحدين</footer>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | توزيع بواسون</title>
+    <link rel="stylesheet" href="css/poisson.css">
+    <script src="javascript/poisson.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="index.html"><span class="brand-icon">Σ</span> StatLab</a>
+            <p class="nav-label">القائمة الرئيسية</p>
+            <nav aria-label="التوزيعات">
+                <a href="index.html">⌂ &nbsp; لوحة التحكم</a>
+                <a href="binomial.html">▥ &nbsp; التوزيع ذو الحدين</a>
+                <a href="poisson.html" class="active" aria-current="page">∴ &nbsp; توزيع بواسون</a>
+                <a href="normal.html">∩ &nbsp; التوزيع الطبيعي</a>
+                <a href="student-t.html">t &nbsp; توزيع (ت)</a>
+                <a href="chi-square.html">χ² &nbsp; توزيع (كا²)</a>
+                <a href="f-distribution.html">F &nbsp; توزيع (ف)</a>
+            </nav>
+            <div class="sidebar-note">أداة حساب الاحتمالات<br><strong>Poisson Distribution</strong></div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <span>لوحة التحكم / توزيع بواسون</span>
+                <a href="index.html" class="back">← العودة للرئيسية</a>
+            </header>
+            <div class="page-title">
+                <span class="badge">توزيع احتمالي متقطع</span>
+                <h1>حاسبة توزيع بواسون</h1>
+                <p>احسب احتمالات وقوع الأحداث باستخدام متوسط عدد مرات حدوثها خلال فترة أو مساحة محددة.</p>
+            </div>
+            <div class="layout">
+                <section class="panel input-panel" aria-labelledby="inputs-title">
+                    <h2 id="inputs-title">⚙ معطيات المسألة</h2>
+                    <form id="poisson-form" novalidate>
+                        <label for="lambda">متوسط عدد الأحداث <span>λ</span></label>
+                        <input type="number" id="lambda" name="lambda" min="0" max="500" step="any" value="3" required>
+                        <small>قيمة من 0 إلى 500 لنفس الفترة أو المساحة</small>
+                        <label for="x">عدد مرات حدوث الحدث <span>x</span></label>
+                        <input type="number" id="x" name="x" min="0" max="1000" step="1" value="2" required>
+                        <small>عدد صحيح من 0 إلى 1000</small>
+                        <p id="error" class="error" role="alert" aria-live="polite"></p>
+                        <button class="calculate" type="submit">احسب الاحتمالات ←</button>
+                        <button class="reset" type="reset">إعادة تعيين</button>
+                    </form>
+                </section>
+                <section class="results" aria-labelledby="results-title">
+                    <div class="panel">
+                        <h2 id="results-title">نتائج الحساب</h2>
+                        <div class="result-grid" aria-live="polite">
+                            <div class="result highlight"><span>P(X = x)</span><strong id="exact">...</strong><small>احتمال حدوث الحدث x مرة بالضبط</small></div>
+                            <div class="result"><span>P(X ≤ x)</span><strong id="cdf">...</strong><small>احتمال الحدوث x مرة على الأكثر</small></div>
+                            <div class="result"><span>P(X ≥ x)</span><strong id="atleast">...</strong><small>احتمال الحدوث x مرة على الأقل</small></div>
+                            <div class="result"><span>المتوسط μ</span><strong id="mean">...</strong><small>يساوي λ</small></div>
+                            <div class="result"><span>التباين σ²</span><strong id="variance">...</strong><small>يساوي λ</small></div>
+                            <div class="result"><span>الانحراف المعياري σ</span><strong id="sd">...</strong><small>الجذر التربيعي لـ λ</small></div>
+                        </div>
+                    </div>
+                    <div class="panel chart-panel">
+                        <div class="chart-head"><h2>التوزيع الاحتمالي</h2><span>P(X = k)</span></div>
+                        <div id="chart" class="chart" role="img" aria-label="رسم أعمدة احتمالات توزيع بواسون"></div>
+                        <p class="chart-note" id="chart-note">العمود البنفسجي يمثل قيمة x المختارة.</p>
+                    </div>
+                </section>
+            </div>
+            <section class="panel formula">
+                <h2>القانون المستخدم</h2>
+                <div class="equation" dir="ltr">P(X = x) = (e<sup>−λ</sup> × λ<sup>x</sup>) / x!</div>
+                <p>حيث <b>λ</b> متوسط عدد مرات حدوث الحدث، و<b>x</b> عدد مرات الحدوث المطلوبة، و<b>e</b> أساس اللوغاريتم الطبيعي. يفترض نموذج بواسون معدل حدوث ثابتًا واستقلال الأحداث في الفترات المنفصلة.</p>
+            </section>
+            <footer>StatLab | حاسبة توزيع بواسون</footer>
+        </main>
+    </div>
+</body>
+</html>

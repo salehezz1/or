@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | توزيع (ت)</title>
+    <link rel="stylesheet" href="css/student-t.css">
+    <script src="javascript/student-t.js" defer></script>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-icon">Σ</span> StatLab</a>
+        <p class="nav-label">القائمة الرئيسية</p>
+        <nav aria-label="التوزيعات الاحتمالية">
+            <a href="index.html">⌂ &nbsp; لوحة التحكم</a>
+            <a href="binomial.html">▥ &nbsp; التوزيع ذو الحدين</a>
+            <a href="poisson.html">∴ &nbsp; توزيع بواسون</a>
+            <a href="normal.html">∩ &nbsp; التوزيع الطبيعي</a>
+            <a href="student-t.html" class="active" aria-current="page">t &nbsp; توزيع (ت)</a>
+            <a href="chi-square.html">χ² &nbsp; توزيع (كا²)</a>
+            <a href="f-distribution.html">F &nbsp; توزيع (ف)</a>
+        </nav>
+        <div class="sidebar-note">أداة حساب الاحتمالات<br><strong>Student's t-Distribution</strong></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><span>لوحة التحكم / توزيع (ت)</span><a href="index.html" class="back">← العودة للرئيسية</a></header>
+        <div class="page-title">
+            <span class="badge">توزيع احتمالي مستمر</span>
+            <h1>حاسبة توزيع (ت)</h1>
+            <p>احسب احتمالات توزيع Student's t اعتمادًا على درجات الحرية وقيمة t، مع تمثيل بياني للمنحنى.</p>
+        </div>
+        <div class="layout">
+            <section class="panel input-panel" aria-labelledby="inputs-title">
+                <h2 id="inputs-title">⚙ معطيات المسألة</h2>
+                <form id="t-form" novalidate>
+                    <label for="df">درجات الحرية <span>df</span></label>
+                    <input id="df" type="number" min="1" max="100000" step="1" value="10" required>
+                    <small>عدد صحيح موجب من 1 إلى 100000</small>
+                    <label for="tValue">قيمة (ت) <span>t</span></label>
+                    <input id="tValue" type="number" step="any" value="1.812" required>
+                    <small>يمكن إدخال قيمة موجبة أو سالبة</small>
+                    <p class="subheading">حساب احتمال بين قيمتين (اختياري)</p>
+                    <label for="a">الحد الأدنى <span>a</span></label>
+                    <input id="a" type="number" step="any" value="-1">
+                    <label for="b">الحد الأعلى <span>b</span></label>
+                    <input id="b" type="number" step="any" value="1">
+                    <small>اترك الحقلين فارغين لإلغاء حساب الفترة، أو أدخل a ≤ b.</small>
+                    <p id="error" class="error" role="alert" aria-live="polite"></p>
+                    <button type="submit" class="calculate">احسب الاحتمالات ←</button>
+                    <button type="reset" class="reset">إعادة تعيين</button>
+                </form>
+            </section>
+            <section class="results" aria-labelledby="results-title">
+                <div class="panel">
+                    <h2 id="results-title">نتائج الحساب</h2>
+                    <div class="result-grid" aria-live="polite">
+                        <div class="result highlight"><span>P(T ≤ t)</span><strong id="left">...</strong><small>الاحتمال إلى يسار t</small></div>
+                        <div class="result"><span>P(T ≥ t)</span><strong id="right">...</strong><small>الاحتمال إلى يمين t</small></div>
+                        <div class="result"><span>P(|T| ≥ |t|)</span><strong id="twoTailed">...</strong><small>الاحتمال ثنائي الطرف</small></div>
+                        <div class="result"><span>P(a ≤ T ≤ b)</span><strong id="between">...</strong><small>الاحتمال بين الحدين</small></div>
+                        <div class="result"><span>المتوسط</span><strong id="mean">...</strong><small>موجود عندما df &gt; 1</small></div>
+                        <div class="result"><span>التباين</span><strong id="variance">...</strong><small>موجود عندما df &gt; 2</small></div>
+                    </div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="chart-head"><h2>منحنى توزيع (ت)</h2><span>Student's t Curve</span></div>
+                    <div id="chart" class="chart" role="img" aria-label="منحنى توزيع ت مع تظليل المساحة إلى يسار القيمة المدخلة"></div>
+                    <p class="chart-note" id="chart-note">المنطقة البنفسجية تمثل الاحتمال إلى يسار t.</p>
+                </div>
+            </section>
+        </div>
+        <section class="panel formula">
+            <h2>القانون المستخدم</h2>
+            <div class="equation" dir="ltr">f(t) = Γ((ν + 1)/2) / [√(νπ) Γ(ν/2)] × (1 + t²/ν)<sup>−(ν+1)/2</sup></div>
+            <p>الرمز ν يمثل درجات الحرية، وΓ دالة جاما. حساب الاحتمالات يتم بالتكامل العددي المكافئ عبر دالة بيتا غير المكتملة المنتظمة، وليس باعتبار قيمة الكثافة احتمالًا.</p>
+        </section>
+        <footer>StatLab | حاسبة توزيع (ت)</footer>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | توزيع (ف)</title>
+    <link rel="stylesheet" href="css/f-distribution.css">
+    <script src="javascript/f-distribution.js" defer></script>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-icon">Σ</span> StatLab</a>
+        <p class="nav-label">القائمة الرئيسية</p>
+        <nav aria-label="التوزيعات الاحتمالية">
+            <a href="index.html">⌂ &nbsp; لوحة التحكم</a>
+            <a href="binomial.html">▥ &nbsp; التوزيع ذو الحدين</a>
+            <a href="poisson.html">∴ &nbsp; توزيع بواسون</a>
+            <a href="normal.html">∩ &nbsp; التوزيع الطبيعي</a>
+            <a href="student-t.html">t &nbsp; توزيع (ت)</a>
+            <a href="chi-square.html" >χ² &nbsp; توزيع (كا²)</a>
+            <a href="f-distribution.html" class="active" aria-current="page">F &nbsp; توزيع (ف)</a>
+        </nav>
+        <div class="sidebar-note">أداة حساب الاحتمالات<br><strong>F-Distribution</strong></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><span>لوحة التحكم / توزيع (ف)</span><a class="back" href="index.html">← العودة للرئيسية</a></header>
+        <div class="page-title">
+            <span class="badge">توزيع احتمالي مستمر</span>
+            <h1>حاسبة توزيع (ف)</h1>
+            <p>أدخل البيانات لحساب الاحتمالات التراكمية، والاحتمال بين قيمتين، وعرض المنحنى الإحصائي.</p>
+        </div>
+        <div class="layout">
+            <section class="panel input-panel" aria-labelledby="inputs-title">
+                <h2 id="inputs-title">⚙ معطيات المسألة</h2>
+                <form id="distribution-form" novalidate>
+                    <label for="df1">درجات حرية البسط <span>df₁</span></label>
+                    <input id="df1" type="number" step="1" value="5" required>
+                    <small>عدد صحيح موجب من 1 إلى 100000</small>
+                    <label for="df2">درجات حرية المقام <span>df₂</span></label>
+                    <input id="df2" type="number" step="1" value="10" required>
+                    <small>عدد صحيح موجب من 1 إلى 100000</small>
+                    <label for="x">القيمة المطلوبة <span>x</span></label>
+                    <input id="x" type="number" step="any" value="2" required>
+                    <small>قيمة غير سالبة</small>
+                    <p class="subheading">حساب احتمال بين قيمتين (اختياري)</p>
+                    <label for="a">الحد الأدنى <span>a</span></label>
+                    <input id="a" type="number" min="0" step="any" value="1">
+                    <label for="b">الحد الأعلى <span>b</span></label>
+                    <input id="b" type="number" min="0" step="any" value="4">
+                    <small>أدخل 0 ≤ a ≤ b، أو اترك الحقلين فارغين.</small>
+                    <p id="error" class="error" role="alert" aria-live="polite"></p>
+                    <button type="submit" class="calculate">احسب الاحتمالات ←</button>
+                    <button type="reset" class="reset">إعادة تعيين</button>
+                </form>
+            </section>
+            <section class="results" aria-labelledby="results-title">
+                <div class="panel">
+                    <h2 id="results-title">نتائج الحساب</h2>
+                    <div class="result-grid" aria-live="polite">
+                        <div class="result highlight"><span>P(X ≤ x)</span><strong id="left">...</strong><small>الاحتمال التراكمي حتى x</small></div>
+                        <div class="result"><span>P(X ≥ x)</span><strong id="right">...</strong><small>الاحتمال إلى يمين x</small></div>
+                        <div class="result"><span>P(a ≤ X ≤ b)</span><strong id="between">...</strong><small>الاحتمال بين الحدين</small></div>
+                        <div class="result"><span>المتوسط</span><strong id="mean">...</strong><small>df₂ / (df₂ − 2) عندما df₂ > 2</small></div>
+                        <div class="result"><span>التباين</span><strong id="variance">...</strong><small>يعتمد على درجتي الحرية</small></div>
+                        <div class="result"><span>الكثافة f(x)</span><strong id="density">...</strong><small>الكثافة ليست احتمالًا منفردًا</small></div>
+                    </div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="chart-head"><h2>منحنى توزيع (ف)</h2><span>F-Distribution</span></div>
+                    <div id="chart" class="chart" role="img" aria-label="منحنى الكثافة والمساحة التراكمية"></div>
+                    <p id="chart-note" class="chart-note">المنطقة البنفسجية تمثل P(X ≤ x).</p>
+                </div>
+            </section>
+        </div>
+        <section class="panel formula">
+            <h2>القانون المستخدم</h2>
+            <div class="equation" dir="ltr">CDF(x) = I<sub>df₁x / (df₁x + df₂)</sub>(df₁/2, df₂/2)</div>
+            <p>حيث I دالة بيتا غير المكتملة المنتظمة، وdf₁ درجات حرية البسط وdf₂ درجات حرية المقام. يتم حساب احتمالات توزيع ف بالتكامل عبر هذه الدالة.</p>
+        </section>
+        <footer>StatLab | حاسبة توزيع (ف)</footer>
+    </main>
+</div>
+</body>
+</html>

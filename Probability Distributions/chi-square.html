@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | توزيع (كا²)</title>
+    <link rel="stylesheet" href="css/chi-square.css">
+    <script src="javascript/chi-square.js" defer></script>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-icon">Σ</span> StatLab</a>
+        <p class="nav-label">القائمة الرئيسية</p>
+        <nav aria-label="التوزيعات الاحتمالية">
+            <a href="index.html">⌂ &nbsp; لوحة التحكم</a>
+            <a href="binomial.html">▥ &nbsp; التوزيع ذو الحدين</a>
+            <a href="poisson.html">∴ &nbsp; توزيع بواسون</a>
+            <a href="normal.html">∩ &nbsp; التوزيع الطبيعي</a>
+            <a href="student-t.html">t &nbsp; توزيع (ت)</a>
+            <a href="chi-square.html" class="active" aria-current="page">χ² &nbsp; توزيع (كا²)</a>
+            <a href="f-distribution.html" >F &nbsp; توزيع (ف)</a>
+        </nav>
+        <div class="sidebar-note">أداة حساب الاحتمالات<br><strong>Chi-Square Distribution</strong></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><span>لوحة التحكم / توزيع (كا²)</span><a class="back" href="index.html">← العودة للرئيسية</a></header>
+        <div class="page-title">
+            <span class="badge">توزيع احتمالي مستمر</span>
+            <h1>حاسبة توزيع (كا²)</h1>
+            <p>أدخل البيانات لحساب الاحتمالات التراكمية، والاحتمال بين قيمتين، وعرض المنحنى الإحصائي.</p>
+        </div>
+        <div class="layout">
+            <section class="panel input-panel" aria-labelledby="inputs-title">
+                <h2 id="inputs-title">⚙ معطيات المسألة</h2>
+                <form id="distribution-form" novalidate>
+                    <label for="df">درجات الحرية <span>df</span></label>
+                    <input id="df" type="number" step="1" value="5" required>
+                    <small>عدد صحيح موجب من 1 إلى 100000</small>
+                    <label for="x">القيمة المطلوبة <span>x</span></label>
+                    <input id="x" type="number" step="any" value="6" required>
+                    <small>قيمة غير سالبة</small>
+                    <p class="subheading">حساب احتمال بين قيمتين (اختياري)</p>
+                    <label for="a">الحد الأدنى <span>a</span></label>
+                    <input id="a" type="number" min="0" step="any" value="1">
+                    <label for="b">الحد الأعلى <span>b</span></label>
+                    <input id="b" type="number" min="0" step="any" value="4">
+                    <small>أدخل 0 ≤ a ≤ b، أو اترك الحقلين فارغين.</small>
+                    <p id="error" class="error" role="alert" aria-live="polite"></p>
+                    <button type="submit" class="calculate">احسب الاحتمالات ←</button>
+                    <button type="reset" class="reset">إعادة تعيين</button>
+                </form>
+            </section>
+            <section class="results" aria-labelledby="results-title">
+                <div class="panel">
+                    <h2 id="results-title">نتائج الحساب</h2>
+                    <div class="result-grid" aria-live="polite">
+                        <div class="result highlight"><span>P(X ≤ x)</span><strong id="left">...</strong><small>الاحتمال التراكمي حتى x</small></div>
+                        <div class="result"><span>P(X ≥ x)</span><strong id="right">...</strong><small>الاحتمال إلى يمين x</small></div>
+                        <div class="result"><span>P(a ≤ X ≤ b)</span><strong id="between">...</strong><small>الاحتمال بين الحدين</small></div>
+                        <div class="result"><span>المتوسط</span><strong id="mean">...</strong><small>درجات الحرية</small></div>
+                        <div class="result"><span>التباين</span><strong id="variance">...</strong><small>ضعف درجات الحرية</small></div>
+                        <div class="result"><span>الكثافة f(x)</span><strong id="density">...</strong><small>الكثافة ليست احتمالًا منفردًا</small></div>
+                    </div>
+                </div>
+                <div class="panel chart-panel">
+                    <div class="chart-head"><h2>منحنى توزيع (كا²)</h2><span>Chi-Square Distribution</span></div>
+                    <div id="chart" class="chart" role="img" aria-label="منحنى الكثافة والمساحة التراكمية"></div>
+                    <p id="chart-note" class="chart-note">المنطقة البنفسجية تمثل P(X ≤ x).</p>
+                </div>
+            </section>
+        </div>
+        <section class="panel formula">
+            <h2>القانون المستخدم</h2>
+            <div class="equation" dir="ltr">f(x) = x<sup>ν/2−1</sup> e<sup>−x/2</sup> / [2<sup>ν/2</sup> Γ(ν/2)] ، x &gt; 0</div>
+            <p>حيث ν درجات الحرية وΓ دالة جاما. يحسب البرنامج المساحات تحت منحنى كا² باستخدام دالة جاما غير المكتملة المنتظمة.</p>
+        </section>
+        <footer>StatLab | حاسبة توزيع (كا²)</footer>
+    </main>
+</div>
+</body>
+</html>
